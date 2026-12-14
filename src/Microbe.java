@@ -95,6 +95,32 @@ public class Microbe {
     public int metabolism(){
         return (int) Math.ceil(size * 3);
     }
+    public void live() {
+        if (!alive) {
+            return;
+        } else {
+            energy -= metabolism();
+        }
+        if (food <= 0) {
+            energy = 0;
+            alive = false;
+        }
+    }
+    public boolean canDivide() {
+        return alive && energy >= 80;
+    }
+    public Microbe divide(){
+        if (!canDivide()){
+            return null;
+        }
+        energy = energy/2;
+        Microbe daughter = new Microbe(name + "-g" + (generation + 1), species, energy, size);
+        daughter.generation = generation + 1;
+        return daughter;
+    }
+
+
+
 
 }
 
