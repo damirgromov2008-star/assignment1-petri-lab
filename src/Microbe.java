@@ -80,6 +80,22 @@ public class Microbe {
     public int getGeneration(){
         return generation;
     }
+    public boolean eat(int food) {
+        if (food <= 0 || !alive) {
+            return false;
+        }
+        if (food >= 100 - energy) {
+            energy = 100;
+        }
+        else{
+            energy += food;
+        }
+        return true;
+    }
+    public int metabolism(){
+        return (int) Math.ceil(size * 3);
+    }
+
 }
 
 
