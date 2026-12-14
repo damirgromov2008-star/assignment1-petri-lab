@@ -74,54 +74,61 @@ public class Microbe {
     public String getSpecies() {
         return species;
     }
-    public double getSize(){
+
+    public double getSize() {
         return size;
     }
-    public int getGeneration(){
+
+    public int getGeneration() {
         return generation;
     }
+
     public boolean eat(int food) {
         if (food <= 0 || !alive) {
             return false;
         }
         if (food >= 100 - energy) {
             energy = 100;
-        }
-        else{
+        } else {
             energy += food;
         }
         return true;
     }
-    public int metabolism(){
+
+    public int metabolism() {
         return (int) Math.ceil(size * 3);
     }
+
     public void live() {
         if (!alive) {
             return;
         } else {
             energy -= metabolism();
         }
-        if (food <= 0) {
+        if (energy <= 0) {
             energy = 0;
             alive = false;
         }
     }
+
     public boolean canDivide() {
         return alive && energy >= 80;
     }
-    public Microbe divide(){
-        if (!canDivide()){
+
+    public Microbe divide() {
+        if (!canDivide()) {
             return null;
         }
-        energy = energy/2;
+        energy = energy / 2;
         Microbe daughter = new Microbe(name + "-g" + (generation + 1), species, energy, size);
         daughter.generation = generation + 1;
         return daughter;
     }
 
-
-
-
+    public String toString() {
+        return name + " " + species + " gen " + generation + " energy " + energy + " size " + size + " " + (alive ? "alive" : "dead");
+    }
 }
+
 
 
