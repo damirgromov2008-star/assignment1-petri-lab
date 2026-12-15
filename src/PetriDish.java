@@ -144,4 +144,24 @@ public class PetriDish {
         count = writePos;
         return deadRemoved;
     }
+    public void printReport() {
+        System.out.println("=== " + label + " ===");
+        System.out.println("Tick: " + tickNumber);
+        System.out.println("Alive: " + countAlive());
+        System.out.println("Count: " + count);
+        System.out.println("Capacity: " + slots.length);
+
+        int pos = 0;
+        while (pos < count) {
+            System.out.println(slots[pos]);
+            pos++;
+        }
+    }
+
+    @Override
+    public String toString() {
+        return label + " | Count: " + count + "/" + slots.length
+                + " | Alive: " + countAlive()
+                + " | Average energy: " + String.format("%.1f", averageEnergy());
+    }
 }
