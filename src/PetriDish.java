@@ -29,3 +29,119 @@ public class PetriDish {
     public int getCapacity() {
         return slots.length;
     }
+
+    public boolean add(Microbe m) {
+        if (m == null) {
+            return false;
+        }
+        if (count == slots.length) {
+            return false;
+        }
+
+        slots[count++] = m;
+        return true;
+    }
+
+    public Microbe get(int index) {
+        boolean outOfBounds = (index < 0) || (index >= count);
+        return outOfBounds ? null : slots[index];
+    }
+
+    public void feedAll(int portion) {
+        int idx = 0;
+        while (idx < count) {
+            Microbe current = slots[idx];
+            current.eat(portion);
+            idx++;
+        }
+    }
+
+    public int tick() {
+        tickNumber += 1;
+        int initialCount = count;
+
+        for (int idx = 0; idx < initialCount; idx++) {
+            slots[idx].live();
+        }
+
+        int bornCount = 0;
+        for (int idx = 0; idx < initialCount; idx++) {
+            Microbe offspring = slots[idx].divide();
+            boolean added = (offspring != null) && add(offspring);
+            if (added) {
+                bornCount++;
+            }
+        }
+
+        return bornCount;
+    }
+
+    public int countAlive() {
+        int alive = 0;
+        for (Microbe m : slots) {
+            if (m == null) {
+                break;
+            }
+            if (m.isAlive()) {
+                alive++;
+            }
+        }
+        return alive;
+    }
+
+    public Microbe strongest() {
+        Microbe best = null;
+        int maxEnergy = Integer.MIN_VALUE;
+
+        for (int idx = 0; idx < count; idx++) {
+            Microbe candidate = slots[idx];
+            if (!candidate.isAlive()) {
+                continue;
+            }
+            int energy = candidate.getEnergy();
+            if (best == null || energy > maxEnergy) {
+                best = candidate;
+                maxEnergy = energy;
+            }
+        }
+
+        return best;
+    }
+
+    public double averageEnergy() {
+        int alive = countAlive();
+        if (alive == 0) {
+            return 0.0;
+        }
+
+        long energySum = 0;
+        for (int idx = 0; idx < count; idx++) {
+            if (slots[idx].isAlive()) {
+                energySum += slots[idx].getEnergy();
+            }
+        }
+
+        return (double) energySum / alive;
+    }
+
+    public int removeDead() {
+        int writePos = 0;
+
+        for (int readPos = 0; readPos < count; readPos++) {
+            Microbe current = slots[readPos];
+            if (current.isAlive()) {
+                slots[writePos] = current;
+                writePos++;
+            }
+        }
+
+        int deadRemoved = count - writePos;
+
+        for (int idx = writePos; idx < count; idx++) {
+            slots[idx] = null;
+        }
+
+        count = writePos;
+        return deadRemoved;
+    }
+}
