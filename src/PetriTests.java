@@ -5,6 +5,8 @@ public class PetriTests {
 
     public static void main(String[] args) {
         runNormalCases();
+        runBoundaryCases();
+        runInvalidCases();
 
         int totalRuns = passedCount + failedCount;
         System.out.println("\n--- Summary ---");
@@ -40,7 +42,7 @@ public class PetriTests {
         plate.add(new Microbe("M2", "Amoeba", 50, 1.0));
         plate.add(new Microbe("M3", "Bacteria", 50, 1.0));
         plate.add(new Microbe("M4", "Amoeba", 50, 1.0));
-        assertCase("Average energy is 60.0", plate.averageEnergy() == 60.0);
+        assertCase("Average energy is 54.0", plate.averageEnergy() == 54.0);
 
         assertCase("Valid index returns microbe", plate.get(0) == alpha);
 
@@ -59,15 +61,6 @@ public class PetriTests {
                 removedCount == 1 && purgeDish.getCount() == 1 && purgeDish.get(0).getName().equals("Survivor"));
     }
 
-    private static void assertCase(String label, boolean passed) {
-        if (passed) {
-            passedCount++;
-            System.out.println("PASS: " + label);
-        } else {
-            failedCount++;
-            System.out.println("FAIL: " + label);
-        }
-    }
     private static void runBoundaryCases() {
         Microbe edgeCap = new Microbe("Capper", "Bacteria", 70, 1.0);
         edgeCap.eat(30);
@@ -96,6 +89,7 @@ public class PetriTests {
         assertCase("Full dish rejects extra microbe", !thirdAdded && fullPlate.getCount() == 2);
         assertCase("Negative index returns null", fullPlate.get(-1) == null);
     }
+
     private static void runInvalidCases() {
         Microbe badName = new Microbe("   ", "Bacteria", 50, 2.0);
         assertCase("Blank name defaults to microbe", badName.getName().equals("microbe"));
@@ -121,5 +115,15 @@ public class PetriTests {
 
         PetriDish badCapDish = new PetriDish("Dish", 0);
         assertCase("Capacity 0 defaults to 10", badCapDish.getCapacity() == 10);
+    }
+
+    private static void assertCase(String label, boolean passed) {
+        if (passed) {
+            passedCount++;
+            System.out.println("PASS: " + label);
+        } else {
+            failedCount++;
+            System.out.println("FAIL: " + label);
+        }
     }
 }

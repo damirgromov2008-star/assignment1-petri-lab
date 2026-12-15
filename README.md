@@ -1,0 +1,3 @@
+A microbe shouldn't be able to mutate its species after it's born, its energy has to stay tied to actual actions like eating or burning calories so the survival rules actually mean something, and generation is earned through lineage rather than set by hand.
+Saving before locks in a clean snapshot of who is actually alive at the start of the tick, keeping the simulation phases strictly separated so newly added daughters don't mess up loop bounds or get processed mid-step even if they can't divide yet.
+At first, I wrote a unit test expecting averageEnergy() to be 60.0 instead of 54.0 because I forgot to factor in the +20 energy alpha gained from eating earlier; recalculating (70 + 50 + 50 + 50 + 50) / 5 fixed the test assertion.
