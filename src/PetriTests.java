@@ -21,6 +21,42 @@ public class PetriTests {
         assertCase("Eating adds energy", fedOk && alpha.getEnergy() == 70);
 
         assertCase("Metabolism matches size 2.0", alpha.metabolism() == 6);
+
+        Microbe splitter = new Microbe("Splitter", "Amoeba", 80, 2.0);
+        Microbe child = splitter.divide();
+        assertCase("Division splits energy evenly",
+                child != null && splitter.getEnergy() == 40 && child.getEnergy() == 40);
+        assertCase("Child gets next generation",
+                child != null && child.getGeneration() == 2);
+
+        PetriDish plate = new PetriDish("Culture A", 5);
+        assertCase("Dish created", plate != null);
+
+        boolean inserted = plate.add(alpha);
+        assertCase("Microbe added to dish", inserted && plate.getCount() == 1);
+        assertCase("Strongest finds highest energy", plate.strongest() == alpha);
+
+        plate.add(new Microbe("M1", "Bacteria", 50, 1.0));
+        plate.add(new Microbe("M2", "Amoeba", 50, 1.0));
+        plate.add(new Microbe("M3", "Bacteria", 50, 1.0));
+        plate.add(new Microbe("M4", "Amoeba", 50, 1.0));
+        assertCase("Average energy is 60.0", plate.averageEnergy() == 60.0);
+
+        assertCase("Valid index returns microbe", plate.get(0) == alpha);
+
+        PetriDish simDish = new PetriDish("Sim Plate", 5);
+        simDish.add(new Microbe("Starter", "Bacteria", 90, 1.0));
+        int spawnedCount = simDish.tick();
+        assertCase("Tick advances tick counter", simDish.getTickNumber() == 1);
+        assertCase("Tick spawns daughter microbe", spawnedCount == 1 && simDish.getCount() == 2);
+
+        PetriDish purgeDish = new PetriDish("Purge Plate", 3);
+        purgeDish.add(new Microbe("Survivor", "Bacteria", 50, 1.0));
+        purgeDish.add(new Microbe("Doomed", "Amoeba", 1, 2.0));
+        purgeDish.get(1).live();
+        int removedCount = purgeDish.removeDead();
+        assertCase("removeDead clears dead microbes",
+                removedCount == 1 && purgeDish.getCount() == 1 && purgeDish.get(0).getName().equals("Survivor"));
     }
 
     private static void assertCase(String label, boolean passed) {
