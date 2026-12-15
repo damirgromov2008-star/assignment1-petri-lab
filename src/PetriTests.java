@@ -96,5 +96,30 @@ public class PetriTests {
         assertCase("Full dish rejects extra microbe", !thirdAdded && fullPlate.getCount() == 2);
         assertCase("Negative index returns null", fullPlate.get(-1) == null);
     }
+    private static void runInvalidCases() {
+        Microbe badName = new Microbe("   ", "Bacteria", 50, 2.0);
+        assertCase("Blank name defaults to microbe", badName.getName().equals("microbe"));
 
+        assertCase("Blank setName returns false", !badName.setName(""));
+
+        Microbe badSpecies = new Microbe("Valid", null, 50, 2.0);
+        assertCase("Null species defaults to unknown", badSpecies.getSpecies().equals("unknown"));
+
+        Microbe badEnergy = new Microbe("Valid", "Bacteria", 999, 2.0);
+        assertCase("Out-of-range energy defaults to 50", badEnergy.getEnergy() == 50);
+
+        Microbe badSize = new Microbe("Valid", "Bacteria", 50, -5.0);
+        assertCase("Negative size defaults to 1.0", badSize.getSize() == 1.0);
+        assertCase("NaN setSize is rejected", !badSize.setSize(Double.NaN) && badSize.getSize() == 1.0);
+
+        Microbe corpse = new Microbe("Corpse", "Bacteria", 1, 2.0);
+        corpse.live();
+        assertCase("Dead microbe cannot eat", !corpse.eat(40));
+
+        PetriDish badLabelDish = new PetriDish("", 5);
+        assertCase("Blank label defaults to dish", badLabelDish.getLabel().equals("dish"));
+
+        PetriDish badCapDish = new PetriDish("Dish", 0);
+        assertCase("Capacity 0 defaults to 10", badCapDish.getCapacity() == 10);
+    }
 }
