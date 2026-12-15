@@ -14,5 +14,34 @@ public class Main {
                 new Microbe("Skeleton", "Bacteria", 50, 3.0),
                 new Microbe("Regular dude", "Amoeba", 12, 2.0)
         };
+
+        for (Microbe specimen : specimens) {
+            labDish.add(specimen);
+        }
+
+        System.out.println("\n--- Initial State ---");
+        labDish.printReport();
+
+        int totalTicks = 8;
+        for (int step = 1; step <= totalTicks; step++) {
+            System.out.println("\n--- Tick " + step + " ---");
+
+            if (step <= 2) {
+                labDish.feedAll(15);
+            }
+
+            int spawned = labDish.tick();
+            System.out.println("Spawned: " + spawned);
+            labDish.printReport();
+        }
+
+        int cleared = labDish.removeDead();
+        System.out.println("\nCleared dead: " + cleared);
+        labDish.printReport();
+
+        System.out.println("\n--- Summary ---");
+        System.out.println(labDish);
+        System.out.println("Strongest: " + labDish.strongest());
+        System.out.printf("Avg energy: %.1f%n", labDish.averageEnergy());
     }
 }
