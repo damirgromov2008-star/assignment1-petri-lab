@@ -68,4 +68,33 @@ public class PetriTests {
             System.out.println("FAIL: " + label);
         }
     }
+    private static void runBoundaryCases() {
+        Microbe edgeCap = new Microbe("Capper", "Bacteria", 70, 1.0);
+        edgeCap.eat(30);
+        assertCase("Energy hits 100 boundary", edgeCap.getEnergy() == 100);
+
+        edgeCap.eat(15);
+        assertCase("Energy stays capped at 100", edgeCap.getEnergy() == 100);
+
+        Microbe zeroStart = new Microbe("ZeroStart", "Amoeba", 0, 1.0);
+        assertCase("Zero initial energy stays alive before live()",
+                zeroStart.isAlive() && zeroStart.getEnergy() == 0);
+
+        zeroStart.live();
+        assertCase("Zero energy microbe dies on live()", !zeroStart.isAlive());
+
+        Microbe minSize = new Microbe("TinyOne", "Bacteria", 50, 0.5);
+        assertCase("Min size 0.5 accepted", minSize.getSize() == 0.5);
+
+        PetriDish maxCapDish = new PetriDish("MaxDish", 100);
+        assertCase("Capacity 100 accepted", maxCapDish.getCapacity() == 100);
+
+        PetriDish fullPlate = new PetriDish("FullPlate", 2);
+        fullPlate.add(new Microbe("First", "Bacteria", 40, 1.0));
+        fullPlate.add(new Microbe("Second", "Bacteria", 60, 1.0));
+        boolean thirdAdded = fullPlate.add(new Microbe("Third", "Bacteria", 50, 1.0));
+        assertCase("Full dish rejects extra microbe", !thirdAdded && fullPlate.getCount() == 2);
+        assertCase("Negative index returns null", fullPlate.get(-1) == null);
+    }
+
 }
