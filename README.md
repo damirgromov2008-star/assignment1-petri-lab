@@ -5,7 +5,8 @@
    java -cp out PetriTests
    java -cp out Main
 
-3. All screenshots in docs
+3. docs/screenshots/Main screenshots
+   docs/screenshots/PetriTests
 
 4. A microbe shouldn't be able to mutate its species after it's born, its energy has to stay tied to actual actions like eating or burning calories so the survival rules actually mean something, and generation is earned through lineage rather than set by hand.
 Saving before locks in a clean snapshot of who is actually alive at the start of the tick, keeping the simulation phases strictly separated so newly added daughters don't mess up loop bounds or get processed mid-step even if they can't divide yet.
